@@ -5,9 +5,9 @@ const API = axios.create({
 });
 
 API.interceptors.request.use((config) => {
-  const token = localStorage.getItem('adminToken');
+  const token = localStorage.getItem('adminToken') 
+             || localStorage.getItem('employeeToken');
   if (token) {
-    console.log(token,"token")
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;

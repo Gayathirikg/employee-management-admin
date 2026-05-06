@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../components/Sidebar';
 import API from '../api/axios';
-import { toast } from 'react-toastify'; // ✅ add பண்ணு
+import { toast } from 'react-toastify'; 
 
 export default function Dashboard() {
   const [stats,   setStats]   = useState({ total: 0, working: 0, completed: 0 });
