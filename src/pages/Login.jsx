@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import API from '../api/axios';
-import { toast } from 'react-toastify';       
+import { toast } from 'react-toastify';   
+import socket from '../socket.js';             
+
 
 export default function Login() {
   const [form,    setForm]    = useState({ email: '', password: '' });
@@ -32,6 +34,8 @@ export default function Login() {
       const { data } = await API.post('/auth/admin-login', form);
       console.log("LOGIN SUCCESS:", data); 
       login(data.token);
+
+         socket.connect(); 
       toast.success('Welcome, Admin! '); 
       navigate('/');
     } catch (err) {

@@ -7,6 +7,7 @@ import EmployeeList from './pages/EmployeeList';
 import CreateEmployee from './pages/CreateEmployee';
 import EditEmployee from './pages/EditEmployee';
 import TimeTracking from './pages/TimeTracking';
+import AdminChat from './pages/AdminChat'; 
 
 const ProtectedRoute = ({ children }) => {
   const { token } = useAuth();
@@ -59,6 +60,14 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+         <Route
+          path="/chat"                             
+          element={
+            <ProtectedRoute>
+              <AdminChat />                        
+            </ProtectedRoute>
+          }
+        /> 
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
